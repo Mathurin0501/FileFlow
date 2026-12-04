@@ -1,4 +1,4 @@
-# FileFlow v2
+# FileFlow v2.1
 
 FileFlow réunit les 49 choix du questionnaire dans sept catégories. Le catalogue offre une recherche, des favoris et un mode à fort contraste. Une fois un fichier traité, tu peux télécharger le résultat ou le réutiliser dans un autre outil.
 
@@ -24,7 +24,7 @@ Les fichiers sont traités localement. Les favoris et réglages peuvent être m�
 
 ## Publier avec GitHub Pages
 
-1. Décompresse **FileFlow-v2.zip**. Le dossier contient directement `index.html`, `.nojekyll`, `vendor/` et les autres fichiers du site.
+1. Décompresse **FileFlow-v2.1.zip**. Le dossier contient directement `index.html`, `.nojekyll`, `vendor/` et les autres fichiers du site.
 2. Crée ou réutilise un dépôt public dédié à FileFlow. Copie le contenu du dossier décompressé à la racine du dépôt. Garde le dossier `vendor/` et ses sous-dossiers. GitHub Desktop permet d’envoyer tous les fichiers ensemble. L’interface Web accepte 100 fichiers par envoi.
 3. Valide les fichiers sur `main` et envoie les changements à GitHub. Dans le dépôt, ouvre **Settings → Pages**, choisis **Deploy from a branch**, puis `main` et `/(root)`.
 4. Ouvre l’adresse HTTPS affichée dans **Settings → Pages**. Pour le hors connexion, clique sur **Préparer le hors connexion** en bas de FileFlow.
