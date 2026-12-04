@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <meta name="description" content="FileFlow, boîte à outils locale pour les PDF, images, archives, documents, audio et vidéo.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; font-src 'self' blob: data:; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>FileFlow — Boîte à outils</title>
+  <link rel="icon" type="image/png" href="./fileflow.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./catalog.js"></script>
+  <script defer src="./image-tools.js"></script>
+  <script defer src="./privacy.js"></script>
+  <script defer src="./pdf.js"></script>
+  <script defer src="./archives-data.js"></script>
+  <script defer src="./media.js"></script>
+  <script defer src="./platform.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="./"><img src="./fileflow.png" alt="" width="34" height="34">FileFlow</a>
+      <button id="theme" type="button" class="secondary" aria-pressed="false">Contraste élevé</button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <h1>La boîte à outils<br>de <em>tes fichiers.</em></h1>
+        <p>PDF, images, archives, audio et vidéo. Travaille directement dans ton navigateur.</p>
+        <a class="button" href="#catalogue">Parcourir les outils</a>
+      </div>
+      <img src="./hero.jpg" alt="" width="720" height="540">
+    </section>
+    <div class="workspace" id="catalogue">
+      <aside class="sidebar">
+        <h2>Catégories</h2>
+        <nav id="categories" aria-label="Catégories des outils"></nav>
+      </aside>
+      <section class="catalog" aria-labelledby="catalog-title">
+        <div class="catalog-head">
+          <h2 id="catalog-title">Tous les outils</h2>
+          <label for="search">Rechercher un outil</label>
+          <input type="search" id="search" placeholder="Ex. Word, fusion, recadrer…">
+          <p id="count" role="status"></p>
+        </div>
+        <div id="tools"></div>
+      </section>
+    </div>
+    <section class="install" id="install">
+      <div><h2>Installer FileFlow</h2><p>Ajoute FileFlow à ton écran d’accueil ou à ton bureau.</p></div>
+      <div class="actions"><button type="button" id="cache-app" class="secondary">Préparer le hors connexion</button><button type="button" id="install-app">Installer FileFlow</button></div>
+      <p id="install-status" role="status"></p>
+      <details id="install-help"><summary>Instructions par navigateur</summary><p>Sur iPhone ou iPad, utilise <strong>Safari → Partager → Sur l’écran d’accueil</strong>. Sur un ordinateur, cherche <strong>Installer</strong> dans le menu de Chrome ou Edge, ou <strong>Ajouter au Dock</strong> dans Safari sur Mac. Ouvre l’adresse HTTPS du site publié.</p></details>
+    </section>
+    <noscript><p>Active JavaScript pour accéder aux outils.</p></noscript>
+  </main>
+  <footer class="shell footer"><strong>FileFlow</strong><span>Traitement local · Sans compte</span></footer>
+  <dialog id="tool-dialog" aria-labelledby="tool-title">
+    <header class="dialog-head"><h2 id="tool-title"></h2><button type="button" id="close-tool" class="secondary">Fermer</button></header>
+    <p id="tool-note" class="note"></p>
+    <form id="tool-form" autocomplete="off">
+      <div id="file-area">
+        <div id="drop" class="drop"><input type="file" id="pick" aria-describedby="select-note"><label for="pick">Sélectionner vos fichiers</label></div>
+        <p id="select-note" class="note"></p>
+        <button type="button" id="reuse" class="secondary" hidden>Utiliser les résultats précédents</button>
+        <ol id="selection" aria-label="Fichiers en attente"></ol>
+        <div id="media-preview" hidden></div>
+      </div>
+      <div id="settings"></div>
+      <div class="actions">
+        <button type="submit" id="run">Lancer l’outil</button>
+        <button type="button" id="save-preset" class="secondary">Mémoriser ces réglages</button>
+        <button type="button" id="cancel" class="secondary" hidden>Annuler le traitement</button>
+      </div>
+    </form>
+    <p id="task-status" class="note" role="status"></p>
+    <progress id="progress" max="100" aria-label="Progression du traitement" hidden></progress>
+    <section id="results" aria-label="Résultats"></section>
+  </dialog>
+  <dialog id="queue-dialog" aria-labelledby="jobs-title">
+    <header class="dialog-head"><h2 id="jobs-title">Traitements</h2><form method="dialog"><button class="secondary">Fermer</button></form></header>
+    <p id="queue-current" role="status"></p><button id="queue-cancel" class="secondary" type="button" hidden>Annuler le traitement en cours</button>
+    <ol id="history"></ol>
+  </dialog>
+</body>
+</html>
